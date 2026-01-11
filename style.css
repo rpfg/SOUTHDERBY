@@ -1,0 +1,178 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f4f6f8;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.tabs {
+  margin-bottom: 10px;
+}
+
+.tab {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: #eee;
+}
+
+.tab.active {
+  background: #2196f3;
+  color: white;
+}
+
+.controls {
+  margin: 10px 0;
+}
+
+.controls input {
+  padding: 6px;
+  width: 200px;
+}
+
+.controls button {
+  padding: 6px 10px;
+}
+
+/* TABLE WRAPPER FOR HORIZONTAL SCROLL */
+#tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+}
+
+/* TABLE LAYOUT */
+table {
+  border-collapse: collapse;
+  width: max-content;     /* auto-fit to content */
+  min-width: 100%;        /* but never smaller than viewport */
+  table-layout: auto;
+}
+
+/* CELLS */
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  white-space: nowrap;    /* single line only */
+  text-align: left;
+}
+
+/* HEADER */
+th {
+  background: #333;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ALTERNATING ROW COLORS */
+tbody tr:nth-child(even) td {
+  background: #f9f9f9;
+}
+
+/* HIGHLIGHT SEARCH */
+.highlight {
+  background-color: yellow;
+  padding: 0 2px;
+}
+
+
+#pagination {
+  margin-top: 10px;
+}
+
+.page-btn {
+  margin: 0 3px;
+  padding: 5px 8px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background: #eee;
+}
+
+.page-btn.active {
+  background: #2196f3;
+  color: white;
+}
+
+.page-btn.disabled {
+  cursor: default;
+  background: transparent;
+  border: none;
+}
+.ellipsis {
+  padding: 5px 8px;
+  color: #666;
+  cursor: default;
+}
+.result-count {
+  margin-left: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 768px) {
+
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  /* Tabs scroll horizontally */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  /* Search + count stack nicely */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .controls input {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .result-count {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  /* Pagination touch-friendly */
+  .page-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+    margin: 2px;
+  }
+
+  /* Sticky header stays visible */
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  /* Table text smaller */
+  th, td {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+}
